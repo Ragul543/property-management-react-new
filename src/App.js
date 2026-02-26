@@ -1,24 +1,19 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import AdminLayout from './components/admin/AdminLayout';
+import CustomerLayout from './components/customer/CustomerLayout';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Routes>
+      {/* Admin routes - all internal tools */}
+      <Route path="/admin/*" element={<AdminLayout />} />
+
+      {/* Customer browsing routes - public property browsing */}
+      <Route path="/browse/*" element={<CustomerLayout />} />
+
+      {/* Redirect everything else to browse */}
+      <Route path="*" element={<Navigate to="/browse" replace />} />
+    </Routes>
   );
 }
 
